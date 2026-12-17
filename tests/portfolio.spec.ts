@@ -24,7 +24,7 @@ test('home presents research and working systems without browser errors', async 
   for (const [result, slug] of [
     ['2×', 'gn-churn'],
     ['Tuning changed the winner', 'readmission-prediction'],
-    ['31/48', 'arc-grid-reasoning'],
+    ['Honors thesis', 'chile-neoliberal-reforms'],
   ]) {
     await expect(page.locator('.highlights a').filter({ hasText: result })).toHaveAttribute(
       'href',
