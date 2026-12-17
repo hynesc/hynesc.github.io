@@ -11,7 +11,9 @@ test('home presents research and working systems without browser errors', async 
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Empirical');
   await page.evaluate(() => document.fonts.ready);
   await expect(page.locator('.hero-name')).toHaveText('Christopher Hynes');
-  await expect(page.locator('.hero-degree')).toContainText('Expected December 2026');
+  await expect(page.locator('.hero-degree')).toHaveText(
+    'M.S. Computer Science, Georgia Tech · December 2026',
+  );
   const resume = page.locator('.hero-actions').getByRole('link', { name: 'Résumé' });
   await expect(resume).toHaveAttribute('href', '/assets/resume.pdf');
   await expect(resume).toBeInViewport();
