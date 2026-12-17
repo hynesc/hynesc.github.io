@@ -1,7 +1,7 @@
 ---
 title: 'Customer churn analysis and prediction'
 shortTitle: 'Customer retention at GreyNoise'
-summary: 'An internship analysis extended into a public predictive-modeling application, with a synthetic dataset for demonstration.'
+summary: 'At GreyNoise, subscribers who skipped the free trial were twice as likely to churn. I later built a public prediction demo with synthetic data.'
 date: '2025-07-18'
 categories: ['Data & ML', 'Systems & interfaces']
 methods: ['Logistic regression', 'Cross-validation', 'Streamlit', 'Python', 'R']
@@ -26,7 +26,9 @@ home:
 
 ## The decision context
 
-During my GreyNoise Intelligence internship, I analyzed customer churn and lead origins in R to investigate retention and conversion patterns. I later developed a Python modeling workflow and Streamlit application that made the analysis interactive.
+During my GreyNoise Intelligence internship, I analyzed customer churn and lead origins in R to investigate retention and conversion patterns. Subscribers who had skipped the free trial were twice as likely to churn as those who had used it. That finding helped the team put more emphasis on trials. The comparison was observational, so differences between the groups could also explain the gap.
+
+I later developed a Python modeling workflow and Streamlit application that made the analysis interactive.
 
 The later public project is distinct from the internship work. Its repository and application use a synthetically generated dataset to protect proprietary information.
 

@@ -1,4 +1,5 @@
 ---
+import Surface from '../components/Surface.astro';
 import Base from '../layouts/Base.astro';
 import Arrow from '../components/Arrow.astro';
 import ResultsFigure from '../components/ResultsFigure.astro';
@@ -28,74 +29,57 @@ const systems = [
 
 <Base>
   <section class="hero shell" aria-labelledby="hero-title">
-    <div class="hero-kicker">
-      <div class="hero-identity">
-        <p class="hero-name">Christopher Hynes</p>
-        <p class="hero-degree">
-          M.S. Computer Science, Georgia Tech <span>· December 2026</span>
-        </p>
-      </div>
-      <span class="edition">Statistics / Economics / Computer science</span>
-    </div>
-    <div class="hero-grid">
+    <div>
+      <a class="availability eyebrow" href="mailto:resume@chynes.org">
+        Open to work <Arrow diagonal />
+      </a>
       <h1 id="hero-title">
-        Empirical
-        <br />
-        <em>research.</em>
-        <br />
-        Working systems<span class="rust">.</span>
+        Data science &<br />
+        <em>machine learning.</em>
       </h1>
-      <div class="hero-aside">
-        <svg class="research-mark" viewBox="0 0 220 160" fill="none" aria-hidden="true">
-          <ellipse cx="110" cy="80" rx="87" ry="48" transform="rotate(-35 110 80)" />
-          <ellipse cx="110" cy="80" rx="87" ry="48" transform="rotate(35 110 80)" />
-          <path d="M18 80h184M110 12v136" class="mark-guide" />
-          <circle cx="110" cy="80" r="7" />
-          <circle cx="47" cy="43" r="4" />
-          <circle cx="174" cy="117" r="4" />
-        </svg>
-        <p>
-          I study models, policies, and human behavior, and build software for empirical research.{' '}
-          <a class="inline-about" href="/about/">
-            About me <Arrow />
-          </a>
-        </p>
-      </div>
-    </div>
-    <div class="hero-bottom">
+      <p class="intro">
+        I’m Chris. I analyze data, evaluate machine learning models, and build software.
+      </p>
+      <p class="hero-degree">M.S. Computer Science, Georgia Tech · December 2026</p>
       <div class="hero-actions">
         <a class="button" href="#selected-work">
-          Explore the work <span aria-hidden="true">↓</span>
+          View projects <span aria-hidden="true">↓</span>
         </a>
         <a class="button button-secondary" href="/assets/resume.pdf">
           Résumé <Arrow diagonal />
         </a>
       </div>
-      <div class="hero-experience">
-        <span class="eyebrow">Research & industry</span>
-        <a href="/experience/">
-          <span class="experience-role">Research assistant, USC</span>
-          <span aria-hidden="true"> · </span>
-          <span class="experience-role">
-            Data analyst intern, GreyNoise <Arrow diagonal />
-          </span>
-        </a>
-      </div>
     </div>
+    <Surface />
   </section>
+  <nav class="highlights shell" aria-label="Project highlights">
+    <a href={churn.href}>
+      <strong>2×</strong>
+      <span>Churn rate for GreyNoise subscribers without a free trial vs. those with one</span>
+      <Arrow diagonal />
+    </a>
+    <a href={readmission.href}>
+      <strong class="highlight-finding">Tuning changed the winner</strong>
+      <span>The published CONTENT model beat our GRU baseline on PR-AUC only after tuning</span>
+      <Arrow diagonal />
+    </a>
+    <a href="/projects/arc-grid-reasoning/">
+      <strong>31/48</strong>
+      <span>Hidden puzzles solved by my ARC agent in a course evaluation</span>
+      <Arrow diagonal />
+    </a>
+  </nav>
 
   <section class="selected-section shell" id="selected-work" aria-labelledby="selected-title">
     <div class="section-heading">
       <div>
-        <p class="eyebrow">01 / Work</p>
         <h2 id="selected-title">
           Selected <em>research.</em>
         </h2>
       </div>
-      <p>
-        Studies in machine learning, economics,
-        <br class="desktop-break" /> and human–computer interaction.
-      </p>
+      <a class="text-link" href="/projects/">
+        All {projects.length} projects <Arrow />
+      </a>
     </div>
     <article class="flagship">
       <div class="flagship-copy">
@@ -205,14 +189,14 @@ const systems = [
 
   <section class="background-section shell" aria-labelledby="background-title">
     <div class="background-intro">
-      <p class="eyebrow">02 / Background</p>
+      <p class="eyebrow">Background</p>
       <h2 id="background-title">
         Research &<br />
         <em>industry.</em>
       </h2>
       <p>
-        I’ve worked in economics research and business analytics and earned an M.S. in Computer
-        Science from Georgia Tech.
+        At GreyNoise, I analyzed why customers leave. At the University of South Carolina, I studied
+        where STEM workers cluster and helped prepare public health data.
       </p>
       <a class="text-link" href="/experience/">
         Experience & education <Arrow />
@@ -238,7 +222,7 @@ const systems = [
       <dl>
         <div>
           <dt>Georgia Tech</dt>
-          <dd>M.S. Computer Science · December 2026</dd>
+          <dd>M.S. Computer Science · December 2026</dd>
         </div>
         <div>
           <dt>University of South Carolina</dt>
@@ -252,7 +236,7 @@ const systems = [
     <div class="shell">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">03 / Working systems</p>
+          <p class="eyebrow">Working systems</p>
           <h2 id="systems-title">
             LLM applications
             <br />& <em>systems.</em>
@@ -290,18 +274,152 @@ const systems = [
 </Base>
 
 <style>
-  .inline-about {
-    display: inline;
-    font-size: var(--text-small);
-    font-weight: 550;
-    white-space: nowrap;
+  .selected-section h2 {
+    margin-top: 0;
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    align-items: center;
+    gap: 4%;
+    padding-block: 38px;
+  }
+  .availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--green);
+    font-size: var(--text-label);
+  }
+  .availability::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #357451;
+    box-shadow: 0 0 0 4px #dce9da;
+    margin-left: 4px;
+  }
+  .availability:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
   }
-  .inline-about :global(.arrow) {
-    width: 14px;
-    height: 14px;
-    margin-left: 4px;
+  .hero h1 {
+    font-size: clamp(2rem, 6.05vw, 5.4rem);
+    line-height: 1.01;
+    margin: 24px 0 14px;
+  }
+  .intro {
+    font-size: clamp(1rem, 1.35vw, 1.15rem);
+    max-width: 50ch;
+    text-wrap: pretty;
+  }
+  .hero-degree {
+    font-size: var(--text-small);
+    color: var(--muted);
+    margin: 12px 0 24px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .button-secondary {
+    background: transparent;
+    color: var(--green);
+    gap: 24px;
+  }
+  .button-secondary:hover {
+    background: var(--soft);
+  }
+  .highlights {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--line);
+    padding-block: 16px;
+  }
+  .highlights a {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    font-size: var(--text-small);
+    line-height: 1.55;
+    padding-inline: clamp(16px, 2vw, 32px);
+  }
+  .highlights a + a {
+    border-left: 1px solid var(--line);
+  }
+  .highlights a:first-child {
+    padding-left: 0;
+  }
+  .highlights a:last-child {
+    padding-right: 0;
+  }
+  .highlights strong {
+    font: 450 clamp(2rem, 3.3vw, 3rem)/1 var(--serif);
+    letter-spacing: -0.05em;
+    color: var(--green);
+  }
+  .highlights .highlight-finding {
+    font-size: clamp(1.15rem, 1.8vw, 1.75rem);
+    letter-spacing: -0.025em;
+  }
+  .highlights :global(.arrow),
+  .availability :global(.arrow) {
+    width: 15px;
+    height: 15px;
+  }
+  .highlights :global(.arrow) {
+    margin-left: auto;
+    color: var(--rust);
+  }
+  .highlights a:hover span {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 1100px) {
+    .highlights a {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+    }
+    .highlights span {
+      grid-row: 2;
+      grid-column: 1/-1;
+    }
+  }
+  @media (max-width: 700px) {
+    .hero {
+      display: block;
+      padding-block: 28px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 11.7vw, 4.7rem);
+      margin-block: 20px 12px;
+    }
+    .selected-section > .section-heading .text-link {
+      margin-top: 8px;
+    }
+    .hero-actions .button {
+      gap: 16px;
+      padding: 12px 14px;
+    }
+    .highlights {
+      display: block;
+      padding: 0;
+    }
+    .highlights a {
+      grid-template-columns: 78px 1fr auto;
+      gap: 10px;
+      padding: 16px 0;
+    }
+    .highlights a + a {
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+    .highlights span {
+      grid-area: auto;
+    }
   }
   .ml-highlight {
     display: grid;
@@ -333,66 +451,7 @@ const systems = [
     justify-self: start;
   }
   .selected-section > .section-heading {
-    margin-bottom: 26px;
-  }
-  .hero-kicker {
-    align-items: center;
-    gap: 24px;
-  }
-  .hero-name {
-    font-size: 23px;
-    font-weight: 550;
-    letter-spacing: -0.025em;
-    line-height: 1.3;
-  }
-  .hero-degree {
-    font-size: var(--text-small);
-    color: var(--muted);
-    margin-top: 6px;
-    line-height: 1.7;
-  }
-  .hero-degree span {
-    white-space: normal;
-  }
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    max-width: 100%;
-    gap: 12px;
-    flex-shrink: 0;
-  }
-  .button-secondary {
-    background: transparent;
-    color: var(--green);
-    gap: 24px;
-  }
-  .button-secondary:hover {
-    background: var(--soft);
-  }
-  .hero-experience {
-    margin-left: auto;
-    max-width: 500px;
-  }
-  .hero-experience .eyebrow {
-    font-size: var(--text-label);
-  }
-  .hero-experience > a {
-    display: block;
-    font-size: var(--text-small);
-    line-height: 1.7;
-    margin-top: 5px;
-  }
-  .experience-role {
-    white-space: normal;
-  }
-  .hero-experience > a:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-  .hero-experience :global(.arrow) {
-    width: 12px;
-    height: 12px;
-    margin-left: 7px;
+    margin-bottom: 22px;
   }
   .background-section {
     border-top: 1px solid var(--line);
@@ -434,76 +493,7 @@ const systems = [
   .selected-section {
     padding-bottom: 50px;
   }
-  @media (max-width: 1100px) {
-    .hero-kicker {
-      align-items: start;
-    }
-    .edition {
-      max-width: 210px;
-      text-align: right;
-    }
-    .hero-bottom {
-      gap: 24px;
-    }
-    .hero-experience {
-      max-width: 350px;
-    }
-  }
-  @media (max-width: 850px) {
-    .hero-bottom {
-      align-items: start;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-    .hero-experience {
-      margin-left: 0;
-      max-width: none;
-    }
-    .hero-name {
-      font-size: 22px;
-    }
-    .hero-degree span {
-      display: block;
-    }
-  }
   @media (max-width: 700px) {
-    .hero {
-      padding-top: 20px;
-      padding-bottom: 24px;
-    }
-    .hero-name {
-      font-size: 23px;
-    }
-    .hero-degree {
-      font-size: var(--text-small);
-    }
-    .hero-degree span {
-      display: inline;
-    }
-    .hero-grid {
-      margin-top: 16px;
-    }
-    .hero-aside {
-      margin-top: 16px;
-    }
-    .hero-bottom {
-      margin-top: 18px;
-      gap: 12px;
-    }
-    .hero-actions {
-      gap: 10px;
-    }
-    .hero-actions .button {
-      gap: 22px;
-      padding: 13px 16px;
-    }
-    .hero-experience > a {
-      font-size: var(--text-small);
-      max-width: 43ch;
-    }
-    .hero-experience .eyebrow {
-      font-size: var(--text-label);
-    }
     .selected-section {
       padding-top: 24px;
       padding-bottom: 30px;
@@ -511,9 +501,7 @@ const systems = [
     .selected-section > .section-heading {
       margin-bottom: 22px;
     }
-    .selected-section > .section-heading > p {
-      margin-top: 10px;
-    }
+
     .ml-highlight {
       grid-template-columns: minmax(0, 1fr);
       padding-block: 22px;

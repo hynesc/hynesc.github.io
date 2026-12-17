@@ -19,7 +19,7 @@ home:
   {
     'title': 'Chile’s economic reforms',
     'label': 'Economics / Causal inference',
-    'summary': 'Constructing a synthetic counterfactual to study Chile’s reforms—and examining the assumptions behind the estimate.',
+    'summary': 'I estimated that Chile’s 2019 GDP per capita was 76% above a synthetic comparison and tested how the estimate changed with different comparison countries.',
     'linkLabel': 'Read the thesis case study',
   }
 ---

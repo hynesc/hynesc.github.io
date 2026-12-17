@@ -12,7 +12,7 @@ try {
   for (let i = 0; i < 40; i++) {
     if (server.exitCode !== null) throw new Error('Audit server failed to start on port 4394.');
     try {
-      if ((await fetch('http://127.0.0.1:4394')).ok) break;
+      if ((await fetch('http://127.0.0.1:4394', { method: 'HEAD' })).ok) break;
     } catch {}
     if (i === 39) throw new Error('Audit server did not start.');
     await new Promise((resolve) => setTimeout(resolve, 100));

@@ -18,7 +18,7 @@ try {
     if (server.exitCode !== null)
       throw new Error('Preview server failed to start. Check port 4393.');
     try {
-      const res = await fetch(`http://127.0.0.1:${port}`);
+      const res = await fetch(`http://127.0.0.1:${port}`, { method: 'HEAD' });
       if (res.ok) break;
     } catch {}
     if (i === 39) throw new Error('Preview server did not become ready.');

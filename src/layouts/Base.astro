@@ -11,12 +11,12 @@ interface Props {
 }
 const {
   title,
-  description = 'Christopher Hynes brings statistics, economics, and computer science to empirical research, machine learning, and working software.',
+  description = 'Explore Christopher Hynes’s work in data science and machine learning, from customer retention at GreyNoise to model evaluation at Georgia Tech.',
   active,
 } = Astro.props;
 const pageTitle = title
   ? `${title} — Christopher Hynes`
-  : 'Christopher Hynes — Empirical research. Working systems.';
+  : 'Christopher Hynes — Data science & machine learning';
 const canonical = new URL(
   Astro.url.pathname === '/404/' ? '/404.html' : Astro.url.pathname,
   Astro.site,
@@ -56,10 +56,7 @@ const nav = [
     <meta property="og:image" content={new URL('/social-preview.png', Astro.site)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="Christopher Hynes. Empirical research. Working systems."
-    />
+    <meta property="og:image:alt" content="Christopher Hynes. Data science & machine learning" />
     <meta name="twitter:card" content="summary_large_image" />
     <title>{pageTitle}</title>
   </head>
@@ -96,16 +93,15 @@ const nav = [
         <div>
           <p class="eyebrow">Contact</p>
           <h2>
-            Research and <em>career inquiries.</em>
+            Let’s <em>talk.</em>
           </h2>
         </div>
         <a class="contact-link" href="mailto:resume@chynes.org">
-          Get in touch <Arrow diagonal />
+          resume@chynes.org <Arrow diagonal />
         </a>
       </div>
       <div class="footer-bottom">
         <span>© {new Date().getFullYear()} Christopher Hynes</span>
-        <span class="footer-note">resume@chynes.org</span>
         <div>
           <a href="https://github.com/hynesc">
             GitHub <span aria-hidden="true">↗</span>

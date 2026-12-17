@@ -8,17 +8,29 @@ test('home presents research and working systems without browser errors', async 
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Empirical');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Data science &');
   await page.evaluate(() => document.fonts.ready);
-  await expect(page.locator('.hero-name')).toHaveText('Christopher Hynes');
+  await expect(page.locator('.brand span').last()).toHaveText('Christopher Hynes');
   await expect(page.locator('.hero-degree')).toHaveText(
     'M.S. Computer Science, Georgia Tech · December 2026',
   );
   const resume = page.locator('.hero-actions').getByRole('link', { name: 'Résumé' });
   await expect(resume).toHaveAttribute('href', '/assets/resume.pdf');
   await expect(resume).toBeInViewport();
-  await expect(page.locator('.hero-experience')).toContainText('Research assistant, USC');
-  await expect(page.locator('.hero-experience')).toContainText('Data analyst intern, GreyNoise');
+  await expect(page.getByRole('link', { name: 'Open to work' })).toHaveAttribute(
+    'href',
+    'mailto:resume@chynes.org',
+  );
+  for (const [result, slug] of [
+    ['2×', 'gn-churn'],
+    ['Tuning changed the winner', 'readmission-prediction'],
+    ['31/48', 'arc-grid-reasoning'],
+  ]) {
+    await expect(page.locator('.highlights a').filter({ hasText: result })).toHaveAttribute(
+      'href',
+      `/projects/${slug}/`,
+    );
+  }
   expect(
     await page.evaluate(
       () =>
@@ -85,7 +97,7 @@ test('project filters combine with search, reset, and handle no results', async 
   await expect(page.locator('[data-project]:visible')).toHaveCount(16);
   await page.getByRole('searchbox').fill('Docker');
   await expect(page.locator('[data-project]:visible')).toHaveCount(2);
-  await page.getByRole('searchbox').fill('GreyNoise');
+  await page.getByRole('searchbox').fill('GreyNoise 2025 Streamlit');
   await expect(page.locator('[data-project]:visible')).toHaveCount(1);
   await page.getByRole('searchbox').fill('FoodAI');
   await expect(page.locator('[data-project]:visible')).toHaveCount(1);
@@ -95,6 +107,9 @@ test('project filters combine with search, reset, and handle no results', async 
     'href',
     'https://github.com/hynesc/ai-recipes',
   );
+  await page.goBack();
+  await expect(page.getByRole('searchbox')).toHaveValue('FoodAI');
+  await expect(page.locator('[data-project]:visible')).toHaveCount(1);
 });
 
 test('navigation works at the current viewport', async ({ page, isMobile }) => {

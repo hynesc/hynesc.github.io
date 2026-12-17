@@ -1,7 +1,7 @@
 ---
-title: 'When does a better model actually perform better?'
+title: 'Predicting hospital readmission'
 shortTitle: 'Revisiting neural readmission models'
-summary: 'A replication study of a published neural architecture, and an investigation into what changes when its configuration does.'
+summary: 'We compared two neural models on 3,000 synthetic patients. Only after tuning did CONTENT outperform the simpler GRU baseline on PR-AUC.'
 date: '2025-04-20'
 categories: ['Research & evaluation', 'Data & ML']
 methods: ['PyTorch', 'Replication', 'Statistical testing', 'Python']
@@ -18,7 +18,7 @@ artifacts:
 home:
   {
     'label': 'Machine learning / Replication',
-    'summary': 'A replication of a published readmission model, comparing its performance with a GRU baseline before and after hyperparameter tuning.',
+    'summary': 'I built the PyTorch baseline and ran the tuning experiments. Our team found a small advantage for the more complex model only after tuning.',
     'linkLabel': 'Inside the study',
   }
 ---
